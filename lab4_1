@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace StudentGradesApp
+{
+    // Клас, що описує інформацію про студента
+    class Student
+    {
+        public string LastName { get; set; }
+        public int[] Grades { get; set; } = new int[5];
+
+        public Student(string lastName, int[] grades)
+        {
+            if (string.IsNullOrWhiteSpace(lastName))
+                throw new ArgumentException("Прізвище не може бути порожнім.");
+
+            if (grades.Length != 5)
+                throw new ArgumentException("Потрібно вказати рівно 5 оцінок.");
+
+            if (grades.Any(g => g < 1 || g > 12))
+                throw new ArgumentOutOfRangeException("Оцінки мають бути в діапазоні від 1 до 12.");
+
+            LastName = lastName;
+            Grades = grades;
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+            try
+            {
+                // Створення списку студентів
+                List<Student> students = new List<Student>
+                {
+                    new Student("Іваненко", new[] {10, 9, 8, 11, 10}),
+                    new Student("Петренко", new[] {8, 7, 9, 10, 6}),
+                    new Student("Коваленко", new[] {12, 11, 10, 12, 11}),
+                    new Student("Сидоренко", new[] {6, 8, 7, 9, 8}),
+                    new Student("Бондар", new[] {9, 10, 9, 8, 10}),
+                    new Student("Ткаченко", new[] {7, 6, 8, 7, 6}),
+                    new Student("Мельник", new[] {11, 12, 10, 11, 12}),
+                    new Student("Шевченко", new[] {10, 9, 11, 10, 9}),
+                    new Student("Олійник", new[] {8, 7, 8, 7, 9}),
+                    new Student("Гриценко", new[] {12, 11, 12, 10, 11})
+                };
+
+                // Обчислення середнього балу по кожному предмету
+                double[] averagePerSubject = new double[5];
+
+                for (int i = 0; i < 5; i++)
+                {
+                    averagePerSubject[i] = students.Average(s => s.Grades[i]);
+                }
+
+                // Виведення таблиці
+                Console.WriteLine("--------------------------------------------------------------");
+                Console.WriteLine($"{"Прізвище",-15} | {"Предмет1",8} | {"Предмет2",8} | {"Предмет3",8} | {"Предмет4",8} | {"Предмет5",8}");
+                Console.WriteLine("--------------------------------------------------------------");
+
+                foreach (var student in students)
+                {
+                    Console.WriteLine($"{student.LastName,-15} | {student.Grades[0],8} | {student.Grades[1],8} | {student.Grades[2],8} | {student.Grades[3],8} | {student.Grades[4],8}");
+                }
+
+                Console.WriteLine("--------------------------------------------------------------");
+                Console.WriteLine($"{"Середній бал:",-15} | {averagePerSubject[0],8:F2} | {averagePerSubject[1],8:F2} | {averagePerSubject[2],8:F2} | {averagePerSubject[3],8:F2} | {averagePerSubject[4],8:F2}");
+                Console.WriteLine("--------------------------------------------------------------");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Помилка: " + ex.Message);
+            }
+
+            Console.ReadKey();
+        }
+    }
+}
